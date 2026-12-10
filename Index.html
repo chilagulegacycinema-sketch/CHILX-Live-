@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chilagu Ads</title><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet"><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script><style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#e5e5e5;font-family:'Montserrat',sans-serif;font-size:13px}.header{background:#000;padding:14px;text-align:center;border-bottom:1px solid #222;position:sticky;top:0;z-index:10}.header h1{margin:0;font-size:18px;font-family:'Orbitron',sans-serif;background:linear-gradient(90deg,#7C3AED,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.header p{margin:4px 0 0;font-size:11px;color:#888}.lang-switch{display:flex;gap:6px;justify-content:center;margin-top:8px}.lang-btn{padding:6px 16px;border-radius:20px;border:1px solid #333;background:#111;color:#aaa;font-size:11px;font-weight:700;width:auto;cursor:pointer}.lang-btn.active{background:linear-gradient(90deg,#7C3AED,#EC4899);color:#fff;border:none}.wrap{max-width:520px;margin:0 auto;padding:16px}.card{background:#111;border:1px solid #222;border-radius:14px;padding:16px;margin-bottom:14px}.card h3{margin:0 0 8px;font-size:14px}.card p{color:#aaa;line-height:1.6;margin:0;font-size:12px}.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.price-box{background:#0a0a0a;border:1px solid #222;border-radius:12px;padding:12px;text-align:center;cursor:pointer}.price-box.selected{border-color:#EC4899;background:#1a0a1a}.price-box b{font-size:16px}.price-box span{display:block;font-size:11px;color:#aaa;margin-top:2px}.price-box small{color:#4ade80;font-size:10px}input,select,textarea{width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid #222;background:#0a0a0a;color:#fff;font-size:13px}button{width:100%;padding:13px;margin-top:10px;border-radius:10px;border:none;background:linear-gradient(90deg,#7C3AED,#EC4899);color:#fff;font-weight:800;font-size:13px;cursor:pointer}.btn-gray{background:#1f1f1f}.btn-green{background:#16A34A}.btn-red{background:#DC2626}.pay-box{background:#111;border:1px dashed #EC4899;border-radius:12px;padding:14px;text-align:center;margin-top:12px}.pay-box b{font-size:22px;letter-spacing:1px}.step{display:none}.step.active{display:block}.preview-img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:10px;background:#000;margin-top:10px}.ad-item{background:#111;border:1px solid #222;border-radius:12px;padding:12px;margin-bottom:10px}.ad-item img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:8px}.badge{padding:3px 8px;border-radius:20px;font-size:10px;font-weight:800}.badge-pending{background:#F59E0B;color:#000}.badge-approved{background:#16A34A}.badge-rejected{background:#DC2626}.admin-btns{display:flex;gap:6px;margin-top:8px}.admin-btns button{margin:0;padding:9px;font-size:11px}
+</style></head>
+<body>
+<div class="header"><h1>CHILAGU ADS</h1><p data-t="subtitle">TANGAZA BIASHARA YAKO • WATU WAKUONE</p>
+<div class="lang-switch"><button class="lang-btn active" id="btn-sw" onclick="setLang('sw')">🇹🇿 Kiswahili</button><button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 English</button></div>
+</div>
+
+<div class="wrap" id="userView">
+  <div class="step active" id="s1">
+    <div class="card"><h3 data-t="where_title">📢 Tangazo Lako Litaonekana Wapi?</h3><p data-t="where_desc">Tangazo lako litaonekana <b style="color:#fff">chini ya video</b> kwenye Chilagu Legacy Cinema App. Kila mtu akitazama movie, ataona tangazo lako. Akibonyeza, anaenda moja kwa moja kwenye WhatsApp / Link yako.</p></div>
+    <div class="card"><h3 data-t="choose_time">💰 Chagua Muda</h3><div class="price-grid">
+      <div class="price-box selected" onclick="pick(1,1500,this)"><b>Tsh 1,500</b><span data-t="day1">Siku 1</span></div>
+      <div class="price-box" onclick="pick(3,4000,this)"><b>Tsh 4,000</b><span data-t="day3">Siku 3</span><small data-t="save500">Save 500</small></div>
+      <div class="price-box" onclick="pick(7,9000,this)"><b>Tsh 9,000</b><span data-t="day7">Siku 7</span><small data-t="save1500">Save 1,500</small></div>
+      <div class="price-box" onclick="pick(30,30000,this)"><b>Tsh 30,000</b><span data-t="day30">Siku 30</span><small data-t="save15000">Save 15,000 🔥</small></div>
+    </div></div>
+    <button onclick="go(2)" data-t="continue">ENDELEA ➜</button>
+    <button class="btn-gray" onclick="showAdminLogin()" data-t="admin_btn">Admin - Angalia Matangazo</button>
+  </div>
+
+  <div class="step" id="s2">
+    <div class="card"><h3 data-t="info_title">📝 Taarifa za Tangazo</h3>
+      <input id="bizName" data-ph="ph_biz" placeholder="Jina la Biashara *">
+      <input id="adTitle" data-ph="ph_title" placeholder="Kichwa cha Tangazo *">
+      <input id="adText" data-ph="ph_text" placeholder="Maelezo mafupi *">
+      <input id="adLink" data-ph="ph_link" placeholder="Link ya WhatsApp / Website *">
+      <input id="adImg" data-ph="ph_img" placeholder="Link ya Picha ya Tangazo *">
+      <input id="phone" data-ph="ph_phone" placeholder="Namba yako ya simu *">
+      <input id="adEmail" data-ph="ph_email" placeholder="Email yako (hiari)">
+      <p style="margin-top:8px" data-t="img_note">Picha iwe ya wazi, 16:9. Kama huna link ya picha, tuma picha kwa WhatsApp 0686436004 baada ya kulipa.</p>
+      <img id="imgPrev" class="preview-img" style="display:none">
+    </div>
+    <button onclick="go(3)" data-t="continue">ENDELEA ➜</button><button class="btn-gray" onclick="go(1)" data-t="back">← RUDI</button>
+  </div>
+
+  <div class="step" id="s3">
+    <div class="card"><h3 data-t="pay_title">💳 Lipa kwa Airtel Money</h3>
+      <div class="pay-box"><span style="color:#aaa;font-size:11px" data-t="send_to">TUMA KWENDA</span><br><b>0686436004</b><br><span style="font-size:12px">Jina: Moshi Idd</span><br><br><span style="font-size:12px"><span data-t="amount">Kiasi</span>: <b id="payAmount" style="font-size:16px;color:#fff">Tsh 1,500</b></span><br><span style="font-size:11px;color:#aaa" id="payDays">Siku 1</span></div>
+      <p style="margin-top:10px" data-t="pay_steps">1. Piga <b style="color:#fff">*150*01#</b><br>2. Tuma pesa kwenda <b style="color:#fff">0686436004</b><br>3. Andika namba ya muamala hapa chini</p>
+      <input id="transId" data-ph="ph_trans" placeholder="Namba ya Muamala">
+    </div>
+    <button class="btn-green" onclick="submitAd()" data-t="submit">TUMA TANGAZO LANGU ✅</button><button class="btn-gray" onclick="go(2)" data-t="back">← RUDI</button>
+    <p id="msg" style="text-align:center;color:#4ade80;font-size:12px"></p>
+  </div>
+
+  <div class="step" id="s4">
+    <div class="card" style="text-align:center"><h3 style="font-size:20px" data-t="done_title">✅ Imepokelewa!</h3><p data-t="done_desc">Tangazo lako limetumwa. Tutaliangalia na kukujulisha likishapitishwa. Kama kuna shida tutakupigia.</p><p style="margin-top:10px;color:#fff" data-t="thanks">Asante kwa kutumia Chilagu Ads!</p></div>
+    <button onclick="go(1)" data-t="another">TUMA TANGAZO JINGINE</button>
+  </div>
+</div>
+
+<div class="wrap" id="adminView" style="display:none">
+  <div class="card"><h3 data-t="admin_title">🔐 Admin - Matangazo Yaliyotumwa</h3><p data-t="admin_desc">Chukua Link na Taarifa za tangazo lililopitishwa, kisha nenda ukajaze kwenye App ya Streaming.</p></div>
+  <div id="adminList"></div>
+  <button class="btn-gray" onclick="backToUser()" data-t="back_user">← RUDI KWA WATEJA</button>
+</div>
+
+<script>
+var firebaseConfig={apiKey:"AIzaSyCVDXKkOYlhr5ez_dfA-jOQ8Ve_UXw5qWk",projectId:"chilagu-update"};firebase.initializeApp(firebaseConfig);var db=firebase.firestore();
+var selDays=1, selAmount=1500, currentLang='sw';
+var T={
+sw:{
+subtitle:"TANGAZA BIASHARA YAKO • WATU WAKUONE",
+where_title:"📢 Tangazo Lako Litaonekana Wapi?",
+where_desc:"Tangazo lako litaonekana chini ya video kwenye Chilagu Legacy Cinema App. Kila mtu akitazama movie, ataona tangazo lako. Akibonyeza, anaenda moja kwa moja kwenye WhatsApp / Link yako.",
+choose_time:"💰 Chagua Muda",
+day1:"Siku 1",day3:"Siku 3",day7:"Siku 7",day30:"Siku 30",
+save500:"Save 500",save1500:"Save 1,500",save15000:"Save 15,000 🔥",
+continue:"ENDELEA ➜",back:"← RUDI",admin_btn:"Admin - Angalia Matangazo",
+info_title:"📝 Taarifa za Tangazo",
+ph_biz:"Jina la Biashara *",ph_title:"Kichwa cha Tangazo * - mfano: Chips Kali Zanzibar",ph_text:"Maelezo mafupi * - mfano: Karibu upate chips tamu",ph_link:"Link ya WhatsApp / Website * - mfano: https://wa.me/255...",ph_img:"Link ya Picha ya Tangazo *",ph_phone:"Namba yako ya simu *",ph_email:"Email yako (hiari)",ph_trans:"Namba ya Muamala - mfano: AB123...",
+img_note:"Picha iwe ya wazi, 16:9. Kama huna link ya picha, tuma picha kwa WhatsApp 0686436004 baada ya kulipa.",
+pay_title:"💳 Lipa kwa Airtel Money",send_to:"TUMA KWENDA",amount:"Kiasi",
+pay_steps:"1. Piga *150*01#<br>2. Tuma pesa kwenda 0686436004<br>3. Andika namba ya muamala hapa chini",
+submit:"TUMA TANGAZO LANGU ✅",
+done_title:"✅ Imepokelewa!",done_desc:"Tangazo lako limetumwa. Tutaliangalia na kukujulisha likishapitishwa. Kama kuna shida tutakupigia.",thanks:"Asante kwa kutumia Chilagu Ads!",another:"TUMA TANGAZO JINGINE",
+admin_title:"🔐 Admin - Matangazo Yaliyotumwa",admin_desc:"Chukua Link na Taarifa za tangazo lililopitishwa, kisha nenda ukajaze kwenye App ya Streaming.",back_user:"← RUDI KWA WATEJA",
+alert_fill:"Jaza sehemu zote zenye *",alert_trans:"Weka Namba ya Muamala sahihi",alert_used:"Hii namba ya muamala imeshatumika!",alert_wrong:"Password mbaya",alert_approved:"Ime-Approve. Sasa chukua Link na ujaze kwenye App ya Streaming",alert_rejected:"Imekataliwa",alert_copied:"Imecopyiwa! Sasa nenda kaweke kwenye App ya Streaming",no_ads:"Hakuna matangazo bado",days_label:"Siku"
+},
+en:{
+subtitle:"ADVERTISE YOUR BUSINESS • LET PEOPLE SEE YOU",
+where_title:"📢 Where Will Your Ad Appear?",
+where_desc:"Your ad will appear below the video in the Chilagu Legacy Cinema App. Every time someone watches a movie, they will see your ad. When they tap it, they go straight to your WhatsApp / Link.",
+choose_time:"💰 Choose Duration",
+day1:"1 Day",day3:"3 Days",day7:"7 Days",day30:"30 Days",
+save500:"Save 500",save1500:"Save 1,500",save15000:"Save 15,000 🔥",
+continue:"CONTINUE ➜",back:"← BACK",admin_btn:"Admin - View Ads",
+info_title:"📝 Ad Details",
+ph_biz:"Business Name *",ph_title:"Ad Headline * - e.g: Best Chips in Zanzibar",ph_text:"Short Description * - e.g: Come and enjoy tasty chips",ph_link:"WhatsApp / Website Link * - e.g: https://wa.me/255...",ph_img:"Ad Image Link *",ph_phone:"Your Phone Number *",ph_email:"Your Email (optional)",ph_trans:"Transaction ID - e.g: AB123...",
+img_note:"Image must be clear, 16:9. If you don't have an image link, send the image to WhatsApp 0686436004 after payment.",
+pay_title:"💳 Pay with Airtel Money",send_to:"SEND TO",amount:"Amount",
+pay_steps:"1. Dial *150*01#<br>2. Send money to 0686436004<br>3. Enter the transaction number below",
+submit:"SEND MY AD ✅",
+done_title:"✅ Received!",done_desc:"Your ad has been sent. We will review it and let you know once it's approved. If there is any issue we will call you.",thanks:"Thank you for using Chilagu Ads!",another:"SEND ANOTHER AD",
+admin_title:"🔐 Admin - Submitted Ads",admin_desc:"Copy the Link and Details of the approved ad, then go and fill it in the Streaming App.",back_user:"← BACK TO CUSTOMERS",
+alert_fill:"Please fill all fields with *",alert_trans:"Enter a valid Transaction ID",alert_used:"This transaction ID has already been used!",alert_wrong:"Wrong password",alert_approved:"Approved. Now copy the Link and fill it in the Streaming App",alert_rejected:"Rejected",alert_copied:"Copied! Now go and put it in the Streaming App",no_ads:"No ads yet",days_label:"Days"
+}
+};
+function setLang(l){currentLang=l;localStorage.setItem('chilagu_ads_lang',l);document.getElementById('btn-sw').classList.toggle('active',l=='sw');document.getElementById('btn-en').classList.toggle('active',l=='en');document.querySelectorAll('[data-t]').forEach(el=>{var k=el.getAttribute('data-t');if(T[l][k])el.innerHTML=T[l][k]});document.querySelectorAll('[data-ph]').forEach(el=>{var k=el.getAttribute('data-ph');if(T[l][k])el.placeholder=T[l][k]});updatePayDays();}
+function updatePayDays(){document.getElementById('payDays').innerText=(currentLang=='sw'?'Siku ':'Days ')+selDays;}
+function pick(d,a,el){selDays=d;selAmount=a;document.querySelectorAll('.price-box').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');document.getElementById('payAmount').innerText='Tsh '+a.toLocaleString();updatePayDays();}
+function go(n){document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0);}
+document.getElementById('adImg').addEventListener('input',function(){var v=this.value.trim();var p=document.getElementById('imgPrev');if(v){p.src=v;p.style.display='block'}else{p.style.display='none'}});
+async function submitAd(){
+  var biz=document.getElementById('bizName').value.trim();
+  var title=document.getElementById('adTitle').value.trim();
+  var text=document.getElementById('adText').value.trim();
+  var link=document.getElementById('adLink').value.trim();
+  var img=document.getElementById('adImg').value.trim();
+  var phone=document.getElementById('phone').value.trim();
+  var email=document.getElementById('adEmail').value.trim();
+  var trans=document.getElementById('transId').value.trim().toUpperCase();
+  if(!biz||!title||!text||!link||!phone){alert(T[currentLang].alert_fill);return}
+  if(!trans||trans.length<8){alert(T[currentLang].alert_trans);return}
+  var chk=await db.collection("adRequests").where("transId","==",trans).get();
+  if(!chk.empty){alert(T[currentLang].alert_used);return}
+  await db.collection("adRequests").add({bizName:biz,title:title,text:text,link:link,img:img,phone:phone,email:email,transId:trans,days:selDays,amount:selAmount,status:"pending",date:Date.now(),lang:currentLang});
+  go(4);
+}
+function showAdminLogin(){var p=prompt(currentLang=='sw'?"Admin Password:":"Admin Password:");if(p=="ChilaguBoss2026"){document.getElementById('userView').style.display='none';document.getElementById('adminView').style.display='block';loadAdmin();}else{alert(T[currentLang].alert_wrong)}}
+function backToUser(){document.getElementById('adminView').style.display='none';document.getElementById('userView').style.display='block';}
+function loadAdmin(){
+  db.collection("adRequests").orderBy("date","desc").onSnapshot(s=>{
+    var h='';s.forEach(d=>{
+      var m=d.data();
+      var badge=m.status=='pending'?'<span class="badge badge-pending">PENDING</span>':m.status=='approved'?'<span class="badge badge-approved">APPROVED ✅</span>':'<span class="badge badge-rejected">REJECTED</span>';
+      h+=`<div class="ad-item">${badge} <span style="font-size:10px;color:#888">[${(m.lang||'sw').toUpperCase()}]</span><br><br><b>${m.title}</b><br><span style="color:#aaa">${m.bizName} • ${m.phone} • ${m.email||""}</span><br><span style="font-size:11px">Days: ${m.days} • Tsh ${m.amount} • Trans: ${m.transId}</span><br><p style="margin:6px 0">${m.text}</p>${m.img?`<img src="${m.img}">`:''}<p style="font-size:11px;word-break:break-all">LINK: ${m.link}</p><p style="font-size:11px;word-break:break-all">IMAGE: ${m.img}</p><div class="admin-btns"><button class="btn-green" onclick="setStatus('${d.id}','approved')">APPROVE ✅</button><button class="btn-red" onclick="setStatus('${d.id}','rejected')">REJECT ❌</button><button class="btn-gray" onclick="copyAd('${d.id}')">COPY INFO</button></div></div>`;
+    });
+    document.getElementById('adminList').innerHTML=h||T[currentLang].no_ads;
+  });
+}
+function setStatus(id,st){db.collection("adRequests").doc(id).update({status:st}).then(()=>alert(st=="approved"?T[currentLang].alert_approved:T[currentLang].alert_rejected))}
+async function copyAd(id){var d=await db.collection("adRequests").doc(id).get();var m=d.data();var txt=`Title: ${m.title}\nText: ${m.text}\nLink: ${m.link}\nImage: ${m.img}`;navigator.clipboard.writeText(txt).then(()=>alert(T[currentLang].alert_copied));}
+// AUTOMATIC TRANSLATION - Angalia lugha ya simu au iliyochaguliwa awali
+(function(){
+  var saved=localStorage.getItem('chilagu_ads_lang');
+  if(saved){setLang(saved);return}
+  var bl=(navigator.language||navigator.userLanguage||'sw').toLowerCase();
+  if(bl.startsWith('en')){setLang('en')}else{setLang('sw')}
+})();
+</script></body></html>
